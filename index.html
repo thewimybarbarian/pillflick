@@ -1,999 +1,386 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>r3dpill × flick.systems</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --bg-primary: #0A0A0F;
-            --bg-secondary: #151520;
-            --accent-primary: #6366F1;
-            --accent-secondary: #8B5CF6;
-            --accent-tertiary: #EC4899;
-            --text-primary: #FFFFFF;
-            --text-secondary: #A1A1AA;
-            --glass-bg: rgba(255, 255, 255, 0.05);
-            --glass-border: rgba(255, 255, 255, 0.1);
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background: var(--bg-primary);
-            color: var(--text-primary);
-            overflow-x: hidden;
-            line-height: 1.6;
-        }
-
-        /* Animated gradient background */
-        .bg-gradient {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            opacity: 0.4;
-        }
-
-        .gradient-orb {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(100px);
-            animation: float 20s ease-in-out infinite;
-        }
-
-        .orb-1 {
-            width: 600px;
-            height: 600px;
-            background: radial-gradient(circle, var(--accent-primary) 0%, transparent 70%);
-            top: -200px;
-            left: -200px;
-            animation-delay: 0s;
-        }
-
-        .orb-2 {
-            width: 500px;
-            height: 500px;
-            background: radial-gradient(circle, var(--accent-secondary) 0%, transparent 70%);
-            top: 50%;
-            right: -150px;
-            animation-delay: -7s;
-        }
-
-        .orb-3 {
-            width: 400px;
-            height: 400px;
-            background: radial-gradient(circle, var(--accent-tertiary) 0%, transparent 70%);
-            bottom: -100px;
-            left: 50%;
-            animation-delay: -14s;
-        }
-
-        @keyframes float {
-            0%, 100% {
-                transform: translate(0, 0) scale(1);
-            }
-            33% {
-                transform: translate(100px, -100px) scale(1.1);
-            }
-            66% {
-                transform: translate(-50px, 50px) scale(0.9);
-            }
-        }
-
-        /* Header */
-        header {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            padding: 1.5rem 3rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: rgba(10, 10, 15, 0.8);
-            backdrop-filter: blur(20px);
-            border-bottom: 1px solid var(--glass-border);
-            z-index: 1000;
-            transition: all 0.3s ease;
-        }
-
-        header.scrolled {
-            padding: 1rem 3rem;
-            background: rgba(10, 10, 15, 0.95);
-        }
-
-        .logo {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 1.4rem;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .logo-r3d {
-            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .logo-separator {
-            color: var(--text-secondary);
-        }
-
-        .nav-cta {
-            padding: 0.75rem 1.5rem;
-            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-            color: var(--text-primary);
-            text-decoration: none;
-            border-radius: 8px;
-            font-weight: 500;
-            font-size: 0.9rem;
-            transition: all 0.3s ease;
-            border: 1px solid transparent;
-        }
-
-        .nav-cta:hover {
-            background: transparent;
-            border-color: var(--accent-primary);
-            transform: translateY(-2px);
-        }
-
-        /* Hero */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 8rem 2rem 4rem;
-            position: relative;
-        }
-
-        .hero-content {
-            max-width: 1200px;
-            text-align: center;
-            position: relative;
-            z-index: 10;
-        }
-
-        .hero-label {
-            display: inline-block;
-            padding: 0.5rem 1rem;
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            border-radius: 50px;
-            font-size: 0.85rem;
-            font-weight: 500;
-            letter-spacing: 1px;
-            margin-bottom: 2rem;
-            backdrop-filter: blur(10px);
-            animation: fadeInUp 0.6s ease-out;
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .hero-title {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 5rem;
-            font-weight: 700;
-            line-height: 1.1;
-            margin-bottom: 2rem;
-            animation: fadeInUp 0.6s ease-out 0.2s both;
-        }
-
-        .gradient-text {
-            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary), var(--accent-tertiary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            background-size: 200% 200%;
-            animation: gradientShift 5s ease infinite;
-        }
-
-        @keyframes gradientShift {
-            0%, 100% {
-                background-position: 0% 50%;
-            }
-            50% {
-                background-position: 100% 50%;
-            }
-        }
-
-        .hero-subtitle {
-            font-size: 1.4rem;
-            color: var(--text-secondary);
-            max-width: 800px;
-            margin: 0 auto 3rem;
-            line-height: 1.7;
-            font-weight: 300;
-            animation: fadeInUp 0.6s ease-out 0.4s both;
-        }
-
-        .hero-cta-group {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            flex-wrap: wrap;
-            animation: fadeInUp 0.6s ease-out 0.6s both;
-        }
-
-        .btn-primary {
-            padding: 1rem 2.5rem;
-            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-            color: var(--text-primary);
-            text-decoration: none;
-            border-radius: 10px;
-            font-weight: 600;
-            font-size: 1rem;
-            transition: all 0.3s ease;
-            border: 1px solid transparent;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 40px rgba(99, 102, 241, 0.4);
-        }
-
-        .btn-secondary {
-            padding: 1rem 2.5rem;
-            background: var(--glass-bg);
-            color: var(--text-primary);
-            text-decoration: none;
-            border-radius: 10px;
-            font-weight: 600;
-            font-size: 1rem;
-            border: 1px solid var(--glass-border);
-            backdrop-filter: blur(10px);
-            transition: all 0.3s ease;
-        }
-
-        .btn-secondary:hover {
-            background: rgba(255, 255, 255, 0.1);
-            transform: translateY(-3px);
-        }
-
-        /* Story Scroll Section */
-        .story-container {
-            padding: 8rem 2rem;
-            position: relative;
-        }
-
-        .story-section {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            opacity: 0;
-            transform: translateY(50px);
-            transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .story-section.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .story-content {
-            max-width: 1400px;
-            width: 100%;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 6rem;
-            align-items: center;
-        }
-
-        .story-content.reverse {
-            direction: rtl;
-        }
-
-        .story-content.reverse > * {
-            direction: ltr;
-        }
-
-        .story-visual {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-        }
-
-        .icon-container {
-            width: 400px;
-            height: 400px;
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .icon-bg {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
-            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.1));
-            border: 1px solid var(--glass-border);
-            animation: morph 8s ease-in-out infinite;
-        }
-
-        @keyframes morph {
-            0%, 100% {
-                border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
-            }
-            25% {
-                border-radius: 58% 42% 75% 25% / 76% 46% 54% 24%;
-            }
-            50% {
-                border-radius: 50% 50% 33% 67% / 55% 27% 73% 45%;
-            }
-            75% {
-                border-radius: 33% 67% 58% 42% / 63% 68% 32% 37%;
-            }
-        }
-
-        .icon-svg {
-            width: 200px;
-            height: 200px;
-            position: relative;
-            z-index: 1;
-            filter: drop-shadow(0 0 30px rgba(99, 102, 241, 0.3));
-        }
-
-        .story-text {
-            padding: 2rem;
-        }
-
-        .story-label {
-            display: inline-block;
-            padding: 0.4rem 1rem;
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            border-radius: 50px;
-            font-size: 0.75rem;
-            font-weight: 600;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            margin-bottom: 1.5rem;
-            color: var(--accent-primary);
-        }
-
-        .story-title {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 3rem;
-            font-weight: 700;
-            margin-bottom: 1.5rem;
-            line-height: 1.2;
-        }
-
-        .story-description {
-            font-size: 1.2rem;
-            color: var(--text-secondary);
-            line-height: 1.8;
-            margin-bottom: 2rem;
-        }
-
-        .story-features {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-        }
-
-        .feature-item {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            padding: 1rem;
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            border-radius: 12px;
-            backdrop-filter: blur(10px);
-            transition: all 0.3s ease;
-        }
-
-        .feature-item:hover {
-            background: rgba(99, 102, 241, 0.1);
-            border-color: var(--accent-primary);
-            transform: translateX(10px);
-        }
-
-        .feature-icon {
-            width: 40px;
-            height: 40px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-            border-radius: 10px;
-            flex-shrink: 0;
-        }
-
-        .feature-text {
-            font-size: 1rem;
-            color: var(--text-primary);
-        }
-
-        /* Tech Stack */
-        .tech-showcase {
-            padding: 8rem 2rem;
-            text-align: center;
-        }
-
-        .section-title {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 3.5rem;
-            font-weight: 700;
-            margin-bottom: 1rem;
-        }
-
-        .section-subtitle {
-            font-size: 1.3rem;
-            color: var(--text-secondary);
-            margin-bottom: 4rem;
-            max-width: 700px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .tech-grid {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 2rem;
-        }
-
-        .tech-card {
-            padding: 2rem 1.5rem;
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            border-radius: 16px;
-            backdrop-filter: blur(10px);
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            cursor: pointer;
-        }
-
-        .tech-card:hover {
-            background: rgba(99, 102, 241, 0.1);
-            border-color: var(--accent-primary);
-            transform: translateY(-10px);
-        }
-
-        .tech-icon {
-            width: 60px;
-            height: 60px;
-            margin: 0 auto 1rem;
-            filter: drop-shadow(0 0 20px rgba(99, 102, 241, 0.3));
-        }
-
-        .tech-name {
-            font-weight: 600;
-            font-size: 1rem;
-        }
-
-        /* CTA Section */
-        .cta-section {
-            padding: 12rem 2rem;
-            text-align: center;
-            position: relative;
-        }
-
-        .cta-card {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 4rem 3rem;
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            border-radius: 24px;
-            backdrop-filter: blur(20px);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .cta-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, var(--accent-primary), transparent);
-        }
-
-        .cta-title {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 3rem;
-            font-weight: 700;
-            margin-bottom: 1.5rem;
-        }
-
-        .cta-subtitle {
-            font-size: 1.3rem;
-            color: var(--text-secondary);
-            margin-bottom: 3rem;
-        }
-
-        /* Footer */
-        footer {
-            padding: 4rem 2rem 2rem;
-            border-top: 1px solid var(--glass-border);
-        }
-
-        .footer-content {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 2rem;
-        }
-
-        .footer-logo {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 1.3rem;
-            font-weight: 600;
-        }
-
-        .footer-links {
-            display: flex;
-            gap: 2rem;
-        }
-
-        .footer-links a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-
-        .footer-links a:hover {
-            color: var(--accent-primary);
-        }
-
-        .footer-bottom {
-            max-width: 1400px;
-            margin: 3rem auto 0;
-            padding-top: 2rem;
-            border-top: 1px solid var(--glass-border);
-            text-align: center;
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-        }
-
-        @media (max-width: 1024px) {
-            .hero-title {
-                font-size: 3.5rem;
-            }
-
-            .story-content {
-                grid-template-columns: 1fr;
-                gap: 3rem;
-            }
-
-            .story-content.reverse {
-                direction: ltr;
-            }
-
-            .icon-container {
-                width: 300px;
-                height: 300px;
-            }
-
-            .icon-svg {
-                width: 150px;
-                height: 150px;
-            }
-        }
-
-        @media (max-width: 768px) {
-            header {
-                padding: 1rem 1.5rem;
-            }
-
-            .hero-title {
-                font-size: 2.5rem;
-            }
-
-            .story-title {
-                font-size: 2rem;
-            }
-
-            .section-title {
-                font-size: 2.5rem;
-            }
-
-            .cta-title {
-                font-size: 2rem;
-            }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>R3DPILL × FLICK — AI Integration & Automation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --red:#ff003c; --red-dim:rgba(255,0,60,0.5);
+      --cyan:#00f5ff; --cyan-dim:rgba(0,245,255,0.4);
+      --yellow:#ffe600;
+      --bg:#020306; --bg2:#060810;
+      --glass:rgba(255,255,255,0.025); --border:rgba(255,255,255,0.07);
+      --text:#ccd8e0; --dim:#3a4a5a;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;overflow-x:hidden;cursor:none;}
+
+    /* CURSOR */
+    #cur{position:fixed;width:8px;height:8px;background:var(--red);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);box-shadow:0 0 12px var(--red),0 0 24px var(--red-dim);transition:transform 0.06s;}
+    #cur-ring{position:fixed;width:28px;height:28px;border:1px solid var(--cyan);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);opacity:0.45;transition:width 0.18s,height 0.18s,opacity 0.18s,border-color 0.2s;}
+
+    /* OVERLAYS */
+    .scanlines{position:fixed;inset:0;z-index:1000;pointer-events:none;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,0.08) 3px,rgba(0,0,0,0.08) 4px);}
+    .vhs{position:fixed;inset:0;z-index:998;pointer-events:none;animation:vhsFlicker 0.11s steps(1) infinite;}
+    @keyframes vhsFlicker{0%{opacity:0.05}14%{opacity:0.02}28%{opacity:0.07}42%{opacity:0.03}56%{opacity:0.06}70%{opacity:0.01}85%{opacity:0.05}100%{opacity:0.03}}
+    .noise{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0.04;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)'/%3E%3C/svg%3E");}
+    .grid-bg{position:fixed;inset:0;z-index:0;background-image:linear-gradient(rgba(0,245,255,0.028) 1px,transparent 1px),linear-gradient(90deg,rgba(0,245,255,0.028) 1px,transparent 1px);background-size:65px 65px;animation:gridMove 20s linear infinite;}
+    @keyframes gridMove{0%{transform:translateY(0)}100%{transform:translateY(65px)}}
+    #particles{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden;}
+    #glitch-layer{position:fixed;inset:0;z-index:850;pointer-events:none;}
+
+    /* GLITCH KEYFRAMES */
+    @keyframes glitchRed{
+      0%,88%,100%{text-shadow:0 0 50px rgba(255,0,60,0.7),0 0 100px rgba(255,0,60,0.3);transform:translate(0,0) skewX(0deg);clip-path:none;}
+      89%{text-shadow:6px 0 0 var(--cyan),-6px 0 0 var(--red);transform:translate(-5px,1px) skewX(-2deg);clip-path:polygon(0 18%,100% 18%,100% 42%,0 42%);}
+      89.5%{text-shadow:-8px 0 0 var(--cyan),8px 0 0 var(--red);transform:translate(5px,-1px) skewX(3deg);clip-path:polygon(0 55%,100% 55%,100% 78%,0 78%);}
+      90%{text-shadow:0 0 50px rgba(255,0,60,0.7);transform:translate(0,0) skewX(0deg);clip-path:none;}
+      94%{text-shadow:4px 0 0 var(--yellow),-4px 0 0 var(--red);transform:translate(-2px,0) skewX(-1deg);clip-path:polygon(0 5%,100% 5%,100% 20%,0 20%);}
+      94.3%{text-shadow:0 0 50px rgba(255,0,60,0.7);transform:translate(0,0) skewX(0deg);clip-path:none;}
+    }
+    @keyframes glitchCyan{
+      0%,83%,100%{text-shadow:0 0 50px rgba(0,245,255,0.7),0 0 100px rgba(0,245,255,0.3);transform:translate(0,0);filter:none;clip-path:none;}
+      84%{text-shadow:-7px 0 0 var(--red),7px 0 0 var(--cyan);transform:translate(6px,2px);filter:hue-rotate(30deg) brightness(1.3);clip-path:polygon(0 30%,100% 30%,100% 55%,0 55%);}
+      84.5%{text-shadow:7px 0 0 var(--red);transform:translate(-6px,-2px);filter:hue-rotate(-20deg);clip-path:polygon(0 65%,100% 65%,100% 85%,0 85%);}
+      85%{text-shadow:0 0 50px rgba(0,245,255,0.7);transform:translate(0,0);filter:none;clip-path:none;}
+    }
+    @keyframes logoPulse{0%,100%{opacity:1}92%{opacity:1}93%{opacity:0.2}93.4%{opacity:1}}
+    @keyframes titleGlitch{0%,91%,100%{clip-path:none;transform:none;}92%{clip-path:polygon(0 40%,100% 40%,100% 60%,0 60%);transform:translateX(4px);}92.5%{clip-path:polygon(0 10%,100% 10%,100% 30%,0 30%);transform:translateX(-4px);}93%{clip-path:none;transform:none;}}
+    @keyframes borderFlicker{0%,93%,100%{opacity:1}94%{opacity:0.15}94.5%{opacity:1}95%{opacity:0.35}95.5%{opacity:1}}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes scanLine{0%{top:-4px;opacity:0}5%{opacity:1}95%{opacity:0.7}100%{top:100vh;opacity:0}}
+    @keyframes heroPulse{0%,100%{opacity:0.5;transform:translate(-50%,-50%) scale(1)}50%{opacity:0.9;transform:translate(-50%,-50%) scale(1.1)}}
+    @keyframes floatUp{0%{transform:translateY(105vh);opacity:0}8%{opacity:0.7}92%{opacity:0.5}100%{transform:translateY(-10vh);opacity:0}}
+
+    /* REVEAL */
+    .reveal{opacity:0;transform:translateY(30px);transition:opacity 0.9s ease,transform 0.9s ease;}
+    .reveal.on{opacity:1;transform:translateY(0);}
+    .reveal-l{opacity:0;transform:translateX(-30px);transition:opacity 0.9s ease,transform 0.9s ease;}
+    .reveal-l.on{opacity:1;transform:translateX(0);}
+
+    /* NAV */
+    nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;align-items:center;justify-content:space-between;padding:1rem 3rem;background:rgba(2,3,6,0.94);backdrop-filter:blur(18px);border-bottom:1px solid var(--border);}
+    .nav-logo{font-family:'Orbitron',monospace;font-weight:900;font-size:0.95rem;letter-spacing:0.14em;animation:logoPulse 7s ease-in-out infinite;}
+    .nav-logo .r{color:var(--red);text-shadow:0 0 15px var(--red-dim);}
+    .nav-logo .sep{color:var(--dim);margin:0 0.3em;}
+    .nav-logo .c{color:var(--cyan);text-shadow:0 0 15px var(--cyan-dim);}
+    .nav-links{display:flex;gap:2.5rem;list-style:none;}
+    .nav-links a{font-family:'Share Tech Mono',monospace;font-size:0.68rem;letter-spacing:0.22em;color:var(--dim);text-decoration:none;text-transform:uppercase;transition:color 0.2s,text-shadow 0.2s;}
+    .nav-links a:hover{color:var(--cyan);text-shadow:0 0 10px var(--cyan);}
+    .sound-btn{font-family:'Share Tech Mono',monospace;font-size:0.6rem;letter-spacing:0.18em;color:var(--dim);background:none;border:1px solid var(--border);padding:0.4rem 1rem;cursor:none;transition:all 0.25s;}
+    .sound-btn:hover,.sound-btn.on{color:var(--red);border-color:var(--red);box-shadow:0 0 14px var(--red-dim);}
+
+    /* HERO */
+    #hero{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:9rem 2rem 5rem;overflow:hidden;}
+    .hero-aura{position:absolute;width:900px;height:900px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,0,60,0.08) 0%,rgba(0,245,255,0.04) 40%,transparent 70%);top:50%;left:50%;animation:heroPulse 7s ease-in-out infinite;}
+    .scan-sweep{position:absolute;left:0;right:0;height:2px;pointer-events:none;z-index:5;background:linear-gradient(90deg,transparent 0%,var(--cyan) 30%,rgba(255,0,60,0.8) 60%,transparent 100%);box-shadow:0 0 18px var(--cyan),0 0 40px rgba(255,0,60,0.4);animation:scanLine 8s ease-in-out infinite 0.5s;}
+    .hero-eyebrow{font-family:'Share Tech Mono',monospace;font-size:0.62rem;letter-spacing:0.5em;color:var(--red);text-transform:uppercase;margin-bottom:1.8rem;opacity:0;animation:fadeUp 0.8s ease 0.2s forwards;}
+    .hero-title{font-family:'Orbitron',monospace;font-weight:900;font-size:clamp(3.2rem,10vw,9rem);line-height:0.9;margin-bottom:0;opacity:0;animation:fadeUp 0.8s ease 0.4s forwards;}
+    .hero-title .r3d{display:block;color:var(--red);animation:glitchRed 5.5s ease-in-out infinite;}
+    .hero-title .x-sep{display:block;font-size:0.32em;letter-spacing:0.7em;color:var(--dim);margin:0.5em 0;opacity:0.35;}
+    .hero-title .flick{display:block;color:var(--cyan);animation:glitchCyan 7s ease-in-out 1s infinite;}
+    .hero-sub{font-size:clamp(0.85rem,1.8vw,1.1rem);font-weight:300;color:var(--dim);letter-spacing:0.22em;text-transform:uppercase;max-width:520px;margin:2rem auto 3.5rem;opacity:0;animation:fadeUp 0.8s ease 0.6s forwards;}
+    .hero-ctas{display:flex;gap:1.5rem;flex-wrap:wrap;justify-content:center;opacity:0;animation:fadeUp 0.8s ease 0.8s forwards;}
+
+    /* BUTTONS */
+    .btn{font-family:'Share Tech Mono',monospace;font-size:0.7rem;letter-spacing:0.22em;text-transform:uppercase;text-decoration:none;padding:0.95rem 2.4rem;border:1px solid;cursor:none;position:relative;overflow:hidden;transition:all 0.3s;display:inline-block;}
+    .btn::before{content:'';position:absolute;inset:0;transform:translateX(-101%);transition:transform 0.35s cubic-bezier(0.4,0,0.2,1);}
+    .btn:hover::before{transform:translateX(0);}
+    .btn span{position:relative;z-index:1;}
+    .btn-red{color:var(--red);border-color:var(--red);}
+    .btn-red::before{background:var(--red);}
+    .btn-red:hover{color:#fff;box-shadow:0 0 30px var(--red-dim);}
+    .btn-cyan{color:var(--cyan);border-color:var(--cyan);}
+    .btn-cyan::before{background:var(--cyan);}
+    .btn-cyan:hover{color:var(--bg);box-shadow:0 0 30px var(--cyan-dim);}
+
+    /* SECTIONS */
+    section{position:relative;z-index:2;padding:6rem 2rem;}
+    .container{max-width:1200px;margin:0 auto;}
+    .divider{position:relative;z-index:2;width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);}
+    .section-label{font-family:'Share Tech Mono',monospace;font-size:0.62rem;letter-spacing:0.5em;color:var(--red);text-transform:uppercase;margin-bottom:0.8rem;}
+    .section-title{font-family:'Orbitron',monospace;font-weight:700;font-size:clamp(1.6rem,3.5vw,2.8rem);letter-spacing:0.02em;margin-bottom:1.2rem;animation:titleGlitch 12s ease-in-out infinite;}
+    .section-title em{color:var(--cyan);font-style:normal;}
+
+    /* TEAM */
+    #team{background:var(--bg2);}
+    .team-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:3rem;}
+    .team-card{background:var(--glass);border:1px solid var(--border);padding:2.5rem;position:relative;overflow:hidden;transition:border-color 0.35s,box-shadow 0.35s;animation:borderFlicker 9s ease-in-out infinite;}
+    .team-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:0;transition:height 0.4s;}
+    .team-card:hover::before{height:100%;}
+    .red-card::before{background:var(--red);}
+    .cyan-card::before{background:var(--cyan);}
+    .red-card:hover{border-color:rgba(255,0,60,0.4);box-shadow:0 0 40px rgba(255,0,60,0.08);}
+    .cyan-card:hover{border-color:rgba(0,245,255,0.35);box-shadow:0 0 40px rgba(0,245,255,0.06);}
+    .card-tag{font-family:'Orbitron',monospace;font-weight:900;font-size:2.2rem;margin-bottom:1rem;}
+    .card-tag.red{color:var(--red);text-shadow:0 0 20px var(--red-dim);}
+    .card-tag.cyan{color:var(--cyan);text-shadow:0 0 20px var(--cyan-dim);}
+    .card-name{font-family:'Orbitron',monospace;font-weight:700;font-size:1rem;letter-spacing:0.1em;margin-bottom:0.4rem;}
+    .card-role{font-family:'Share Tech Mono',monospace;font-size:0.65rem;letter-spacing:0.3em;color:var(--dim);text-transform:uppercase;margin-bottom:1.5rem;}
+    .card-bio{font-size:0.95rem;line-height:1.75;color:var(--dim);font-weight:300;}
+
+    /* SERVICES */
+    #services{background:var(--bg);}
+    .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:3rem;}
+    .svc-card{background:var(--glass);border:1px solid var(--border);padding:2rem;position:relative;overflow:hidden;transition:all 0.3s;cursor:none;}
+    .svc-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:0;background:var(--red);transition:height 0.35s;}
+    .svc-card:hover::before{height:100%;}
+    .svc-card:hover{border-color:rgba(255,0,60,0.3);box-shadow:0 0 30px rgba(255,0,60,0.06);transform:translateY(-3px);}
+    .svc-num{font-family:'Share Tech Mono',monospace;font-size:0.6rem;letter-spacing:0.3em;color:var(--red);margin-bottom:0.8rem;}
+    .svc-title{font-family:'Orbitron',monospace;font-size:0.85rem;font-weight:700;letter-spacing:0.08em;margin-bottom:0.9rem;}
+    .svc-desc{font-size:0.9rem;line-height:1.75;color:var(--dim);font-weight:300;}
+
+    /* STORY */
+    #story{background:var(--bg2);}
+    .story-wrap{max-width:760px;margin:3rem auto 0;}
+    .story-item{display:grid;grid-template-columns:70px 1fr;gap:2rem;margin-bottom:3rem;}
+    .story-num{font-family:'Orbitron',monospace;font-weight:900;font-size:2.4rem;color:var(--red);opacity:0.35;line-height:1;text-shadow:0 0 20px var(--red-dim);}
+    .story-h{font-family:'Orbitron',monospace;font-size:1rem;font-weight:700;letter-spacing:0.08em;margin-bottom:0.7rem;}
+    .story-p{font-size:0.95rem;line-height:1.8;color:var(--dim);font-weight:300;}
+
+    /* CONTACT */
+    #contact{background:var(--bg);text-align:center;}
+    .contact-wrap{max-width:680px;margin:3rem auto 0;}
+    .contact-body{font-size:1.05rem;line-height:1.8;color:var(--dim);margin-bottom:3rem;font-weight:300;}
+    .contact-btns{display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;}
+
+    /* FOOTER */
+    footer{position:relative;z-index:2;padding:1.8rem 3rem;border-top:1px solid var(--border);background:var(--bg2);display:flex;align-items:center;justify-content:space-between;}
+    .foot-logo{font-family:'Orbitron',monospace;font-size:0.75rem;font-weight:700;letter-spacing:0.15em;color:var(--dim);}
+    .foot-logo .r{color:var(--red);}
+    .foot-copy{font-family:'Share Tech Mono',monospace;font-size:0.6rem;letter-spacing:0.18em;color:var(--dim);opacity:0.45;}
+    .particle{position:absolute;border-radius:50%;animation:floatUp linear infinite;opacity:0;}
+
+    @media(max-width:768px){
+      nav{padding:1rem 1.5rem;} .nav-links{display:none;}
+      .team-grid,.services-grid{grid-template-columns:1fr;}
+      footer{flex-direction:column;gap:1rem;text-align:center;}
+      .story-item{grid-template-columns:50px 1fr;gap:1rem;}
+    }
+  </style>
 </head>
 <body>
-    <div class="bg-gradient">
-        <div class="gradient-orb orb-1"></div>
-        <div class="gradient-orb orb-2"></div>
-        <div class="gradient-orb orb-3"></div>
+<div class="scanlines"></div>
+<div class="vhs"></div>
+<div class="noise"></div>
+<div class="grid-bg"></div>
+<div id="particles"></div>
+<div id="glitch-layer"></div>
+<div id="cur"></div>
+<div id="cur-ring"></div>
+
+<nav>
+  <div class="nav-logo"><span class="r">R3D</span><span class="sep">×</span><span class="c">FLICK</span></div>
+  <ul class="nav-links">
+    <li><a href="#team">Team</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#story">Story</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="sound-btn" id="soundBtn" onclick="toggleSound()">[ SOUND: OFF ]</button>
+</nav>
+
+<section id="hero">
+  <div class="hero-aura"></div>
+  <div class="scan-sweep"></div>
+  <p class="hero-eyebrow">// AI Integration & Automation Studio</p>
+  <h1 class="hero-title">
+    <span class="r3d">R3DPILL</span>
+    <span class="x-sep">×</span>
+    <span class="flick">FLICK</span>
+  </h1>
+  <p class="hero-sub">We integrate AI into your business so you can stop doing the work machines were built to handle.</p>
+  <div class="hero-ctas">
+    <a href="#services" class="btn btn-red"><span>Our Services</span></a>
+    <a href="#contact" class="btn btn-cyan"><span>Get in Touch</span></a>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="team">
+  <div class="container">
+    <p class="section-label reveal">// The Team</p>
+    <h2 class="section-title reveal">Two Studios. <em>One Vision.</em></h2>
+    <p class="reveal" style="color:var(--dim);max-width:580px;font-size:0.95rem;line-height:1.75;font-weight:300;">R3D (Red Pill AI) and Flick.Systems unite to deliver cutting-edge AI automation and production-grade digital solutions.</p>
+    <div class="team-grid">
+      <div class="team-card red-card reveal">
+        <div class="card-tag red">R3D</div>
+        <div class="card-name">Jason & Stephan</div>
+        <div class="card-role">// Red Pill AI · AI Engineering</div>
+        <p class="card-bio">R3D specializes in AI integration, system architecture, and intelligent automation. From marketplace bots that save hundreds of hours to full AI-powered workflows — we engineer solutions that scale.</p>
+      </div>
+      <div class="team-card cyan-card reveal">
+        <div class="card-tag cyan">FLK</div>
+        <div class="card-name">Flick.Systems</div>
+        <div class="card-role">// Production · Strategy · Creative</div>
+        <p class="card-bio">Flick.Systems brings production expertise, creative strategy, and media-grade execution to every project. Storytelling, visuals, strategy — so your brand lands with authority in a noisy digital world.</p>
+      </div>
     </div>
+  </div>
+</section>
 
-    <header id="header">
-        <div class="logo">
-            <span class="logo-r3d">r3dpill ai</span>
-            <span class="logo-separator">×</span>
-            <span>flick.systems</span>
-        </div>
-        <a href="#contact" class="nav-cta">Get Started</a>
-    </header>
+<div class="divider"></div>
 
-    <section class="hero">
-        <div class="hero-content">
-            <div class="hero-label">AI × ENGINEERING × DESIGN</div>
-            <h1 class="hero-title">
-                Building <span class="gradient-text">Intelligent Systems</span><br>
-                That Transform Industries
-            </h1>
-            <p class="hero-subtitle">
-                Where cutting-edge AI research meets world-class engineering. We create breakthrough solutions that push the boundaries of what's possible.
-            </p>
-            <div class="hero-cta-group">
-                <a href="#story" class="btn-primary">
-                    Explore Our Work
-                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                        <path d="M7 13L13 7M13 7H8M13 7V12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </a>
-                <a href="#contact" class="btn-secondary">Let's Talk</a>
-            </div>
-        </div>
-    </section>
-
-    <div class="story-container" id="story">
-        <!-- Story Section 1: AI Engineering -->
-        <section class="story-section">
-            <div class="story-content">
-                <div class="story-visual">
-                    <div class="icon-container">
-                        <div class="icon-bg"></div>
-                        <svg class="icon-svg" viewBox="0 0 200 200" fill="none">
-                            <circle cx="100" cy="100" r="80" stroke="url(#gradient1)" stroke-width="3" opacity="0.3"/>
-                            <circle cx="100" cy="100" r="60" stroke="url(#gradient1)" stroke-width="3" opacity="0.5"/>
-                            <circle cx="100" cy="100" r="40" stroke="url(#gradient1)" stroke-width="3" opacity="0.7"/>
-                            <circle cx="100" cy="100" r="15" fill="url(#gradient1)"/>
-                            <circle cx="100" cy="40" r="8" fill="url(#gradient1)"/>
-                            <circle cx="140" cy="70" r="8" fill="url(#gradient1)"/>
-                            <circle cx="140" cy="130" r="8" fill="url(#gradient1)"/>
-                            <circle cx="100" cy="160" r="8" fill="url(#gradient1)"/>
-                            <circle cx="60" cy="130" r="8" fill="url(#gradient1)"/>
-                            <circle cx="60" cy="70" r="8" fill="url(#gradient1)"/>
-                            <line x1="100" y1="40" x2="100" y2="85" stroke="url(#gradient1)" stroke-width="2"/>
-                            <line x1="140" y1="70" x2="115" y2="92" stroke="url(#gradient1)" stroke-width="2"/>
-                            <line x1="140" y1="130" x2="115" y2="108" stroke="url(#gradient1)" stroke-width="2"/>
-                            <line x1="100" y1="160" x2="100" y2="115" stroke="url(#gradient1)" stroke-width="2"/>
-                            <line x1="60" y1="130" x2="85" y2="108" stroke="url(#gradient1)" stroke-width="2"/>
-                            <line x1="60" y1="70" x2="85" y2="92" stroke="url(#gradient1)" stroke-width="2"/>
-                            <defs>
-                                <linearGradient id="gradient1" x1="0" y1="0" x2="200" y2="200">
-                                    <stop offset="0%" stop-color="#6366F1"/>
-                                    <stop offset="100%" stop-color="#8B5CF6"/>
-                                </linearGradient>
-                            </defs>
-                        </svg>
-                    </div>
-                </div>
-                <div class="story-text">
-                    <div class="story-label">AI Engineering</div>
-                    <h2 class="story-title">Neural Networks That Think Like You Do</h2>
-                    <p class="story-description">
-                        We build custom AI models that understand context, adapt to complexity, and deliver results that exceed expectations. From natural language processing to computer vision, our solutions are engineered for performance at scale.
-                    </p>
-                    <div class="story-features">
-                        <div class="feature-item">
-                            <div class="feature-icon">
-                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                                    <path d="M16 6L7.5 14.5L4 11" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                            </div>
-                            <div class="feature-text">Custom ML models trained on your data</div>
-                        </div>
-                        <div class="feature-item">
-                            <div class="feature-icon">
-                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                                    <path d="M16 6L7.5 14.5L4 11" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                            </div>
-                            <div class="feature-text">Real-time inference at scale</div>
-                        </div>
-                        <div class="feature-item">
-                            <div class="feature-icon">
-                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                                    <path d="M16 6L7.5 14.5L4 11" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                            </div>
-                            <div class="feature-text">Continuous learning and improvement</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Story Section 2: System Architecture -->
-        <section class="story-section">
-            <div class="story-content reverse">
-                <div class="story-visual">
-                    <div class="icon-container">
-                        <div class="icon-bg"></div>
-                        <svg class="icon-svg" viewBox="0 0 200 200" fill="none">
-                            <rect x="40" y="40" width="40" height="40" rx="8" stroke="url(#gradient2)" stroke-width="3" fill="none"/>
-                            <rect x="120" y="40" width="40" height="40" rx="8" stroke="url(#gradient2)" stroke-width="3" fill="none"/>
-                            <rect x="40" y="120" width="40" height="40" rx="8" stroke="url(#gradient2)" stroke-width="3" fill="none"/>
-                            <rect x="120" y="120" width="40" height="40" rx="8" stroke="url(#gradient2)" stroke-width="3" fill="none"/>
-                            <circle cx="100" cy="100" r="20" fill="url(#gradient2)"/>
-                            <line x1="80" y1="60" x2="90" y2="85" stroke="url(#gradient2)" stroke-width="2"/>
-                            <line x1="120" y1="60" x2="110" y2="85" stroke="url(#gradient2)" stroke-width="2"/>
-                            <line x1="80" y1="140" x2="90" y2="115" stroke="url(#gradient2)" stroke-width="2"/>
-                            <line x1="120" y1="140" x2="110" y2="115" stroke="url(#gradient2)" stroke-width="2"/>
-                            <defs>
-                                <linearGradient id="gradient2" x1="0" y1="0" x2="200" y2="200">
-                                    <stop offset="0%" stop-color="#8B5CF6"/>
-                                    <stop offset="100%" stop-color="#EC4899"/>
-                                </linearGradient>
-                            </defs>
-                        </svg>
-                    </div>
-                </div>
-                <div class="story-text">
-                    <div class="story-label">Infrastructure</div>
-                    <h2 class="story-title">Architecture Built for Tomorrow</h2>
-                    <p class="story-description">
-                        Scalable, resilient systems that grow with your business. We design infrastructure that handles millions of requests while maintaining millisecond response times and 99.99% uptime.
-                    </p>
-                    <div class="story-features">
-                        <div class="feature-item">
-                            <div class="feature-icon">
-                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                                    <path d="M16 6L7.5 14.5L4 11" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                            </div>
-                            <div class="feature-text">Microservices architecture</div>
-                        </div>
-                        <div class="feature-item">
-                            <div class="feature-icon">
-                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                                    <path d="M16 6L7.5 14.5L4 11" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                            </div>
-                            <div class="feature-text">Auto-scaling infrastructure</div>
-                        </div>
-                        <div class="feature-item">
-                            <div class="feature-icon">
-                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                                    <path d="M16 6L7.5 14.5L4 11" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                            </div>
-                            <div class="feature-text">Zero-downtime deployments</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Story Section 3: Product Design -->
-        <section class="story-section">
-            <div class="story-content">
-                <div class="story-visual">
-                    <div class="icon-container">
-                        <div class="icon-bg"></div>
-                        <svg class="icon-svg" viewBox="0 0 200 200" fill="none">
-                            <path d="M50 100 L80 70 L120 110 L150 80 L150 150 L50 150 Z" stroke="url(#gradient3)" stroke-width="3" fill="url(#gradient3)" opacity="0.2"/>
-                            <circle cx="80" cy="70" r="8" fill="url(#gradient3)"/>
-                            <circle cx="120" cy="110" r="8" fill="url(#gradient3)"/>
-                            <circle cx="150" cy="80" r="8" fill="url(#gradient3)"/>
-                            <rect x="40" y="40" width="120" height="120" rx="12" stroke="url(#gradient3)" stroke-width="3" fill="none"/>
-                            <line x1="60" y1="170" x2="140" y2="170" stroke="url(#gradient3)" stroke-width="2" stroke-linecap="round"/>
-                            <defs>
-                                <linearGradient id="gradient3" x1="0" y1="0" x2="200" y2="200">
-                                    <stop offset="0%" stop-color="#EC4899"/>
-                                    <stop offset="100%" stop-color="#6366F1"/>
-                                </linearGradient>
-                            </defs>
-                        </svg>
-                    </div>
-                </div>
-                <div class="story-text">
-                    <div class="story-label">User Experience</div>
-                    <h2 class="story-title">Interfaces That Feel Magical</h2>
-                    <p class="story-description">
-                        Every pixel matters. We craft experiences that are not just beautiful, but intuitive, accessible, and delightful. Complex functionality wrapped in elegant simplicity.
-                    </p>
-                    <div class="story-features">
-                        <div class="feature-item">
-                            <div class="feature-icon">
-                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                                    <path d="M16 6L7.5 14.5L4 11" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                            </div>
-                            <div class="feature-text">User-centered design process</div>
-                        </div>
-                        <div class="feature-item">
-                            <div class="feature-icon">
-                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                                    <path d="M16 6L7.5 14.5L4 11" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                            </div>
-                            <div class="feature-text">WCAG AAA accessibility</div>
-                        </div>
-                        <div class="feature-item">
-                            <div class="feature-icon">
-                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                                    <path d="M16 6L7.5 14.5L4 11" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                            </div>
-                            <div class="feature-text">Motion design that delights</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+<section id="services">
+  <div class="container">
+    <p class="section-label reveal">// What We Build</p>
+    <h2 class="section-title reveal">Services & <em>Solutions</em></h2>
+    <div class="services-grid">
+      <div class="svc-card reveal"><div class="svc-num">01 //</div><div class="svc-title">AI Integration</div><p class="svc-desc">We plug AI into your existing workflows — CRMs, ERPs, comms tools — making your systems smarter without rebuilding from scratch.</p></div>
+      <div class="svc-card reveal"><div class="svc-num">02 //</div><div class="svc-title">Automation Bots</div><p class="svc-desc">Custom automation built for your operations. Marketplace bots, lead gen pipelines, customer response automation — tuned to your business.</p></div>
+      <div class="svc-card reveal"><div class="svc-num">03 //</div><div class="svc-title">AI Consulting</div><p class="svc-desc">We audit your operations, identify high-ROI automation opportunities, and give you a clear roadmap — no fluff, just what moves the needle.</p></div>
+      <div class="svc-card reveal"><div class="svc-num">04 //</div><div class="svc-title">System Architecture</div><p class="svc-desc">We design and build the infrastructure for scalable AI deployment — from local models to cloud pipelines that grow with your business.</p></div>
+      <div class="svc-card reveal"><div class="svc-num">05 //</div><div class="svc-title">Production & Media</div><p class="svc-desc">Flick.Systems handles video production, content strategy, and brand storytelling — everything needed to communicate your value with impact.</p></div>
+      <div class="svc-card reveal"><div class="svc-num">06 //</div><div class="svc-title">Custom AI Products</div><p class="svc-desc">From concept to deployment — we design and build custom AI-powered products tailored to your market, your users, and your goals.</p></div>
     </div>
+  </div>
+</section>
 
-    <section class="tech-showcase">
-        <div class="section-title">Powered by <span class="gradient-text">Cutting-Edge Tech</span></div>
-        <p class="section-subtitle">We leverage the latest technologies to build solutions that are fast, secure, and future-proof</p>
-        
-        <div class="tech-grid">
-            <div class="tech-card">
-                <svg class="tech-icon" viewBox="0 0 60 60" fill="none">
-                    <circle cx="30" cy="30" r="25" stroke="url(#tech-gradient)" stroke-width="2"/>
-                    <circle cx="30" cy="30" r="15" fill="url(#tech-gradient)"/>
-                    <defs>
-                        <linearGradient id="tech-gradient">
-                            <stop offset="0%" stop-color="#6366F1"/>
-                            <stop offset="100%" stop-color="#8B5CF6"/>
-                        </linearGradient>
-                    </defs>
-                </svg>
-                <div class="tech-name">GPT-4 / Claude</div>
-            </div>
-            <div class="tech-card">
-                <svg class="tech-icon" viewBox="0 0 60 60" fill="none">
-                    <path d="M30 10L50 20V40L30 50L10 40V20L30 10Z" stroke="url(#tech-gradient)" stroke-width="2" fill="none"/>
-                    <circle cx="30" cy="30" r="5" fill="url(#tech-gradient)"/>
-                </svg>
-                <div class="tech-name">React / Next.js</div>
-            </div>
-            <div class="tech-card">
-                <svg class="tech-icon" viewBox="0 0 60 60" fill="none">
-                    <rect x="15" y="15" width="30" height="30" rx="8" stroke="url(#tech-gradient)" stroke-width="2"/>
-                    <circle cx="30" cy="30" r="8" fill="url(#tech-gradient)"/>
-                </svg>
-                <div class="tech-name">Python / FastAPI</div>
-            </div>
-            <div class="tech-card">
-                <svg class="tech-icon" viewBox="0 0 60 60" fill="none">
-                    <path d="M30 10 L50 22.5 L50 37.5 L30 50 L10 37.5 L10 22.5 Z" stroke="url(#tech-gradient)" stroke-width="2" fill="none"/>
-                    <circle cx="30" cy="30" r="10" fill="url(#tech-gradient)"/>
-                </svg>
-                <div class="tech-name">AWS / Azure</div>
-            </div>
-            <div class="tech-card">
-                <svg class="tech-icon" viewBox="0 0 60 60" fill="none">
-                    <path d="M20 20 L40 20 L40 40 L20 40 Z" stroke="url(#tech-gradient)" stroke-width="2" fill="none"/>
-                    <path d="M25 30 L35 30 M30 25 L30 35" stroke="url(#tech-gradient)" stroke-width="2"/>
-                </svg>
-                <div class="tech-name">TensorFlow</div>
-            </div>
-            <div class="tech-card">
-                <svg class="tech-icon" viewBox="0 0 60 60" fill="none">
-                    <circle cx="30" cy="30" r="20" stroke="url(#tech-gradient)" stroke-width="2" fill="none"/>
-                    <rect x="20" y="25" width="20" height="10" rx="2" fill="url(#tech-gradient)"/>
-                </svg>
-                <div class="tech-name">PostgreSQL</div>
-            </div>
-        </div>
-    </section>
+<div class="divider"></div>
 
-    <section id="contact" class="cta-section">
-        <div class="cta-card">
-            <h2 class="cta-title">Ready to Build the Future?</h2>
-            <p class="cta-subtitle">Let's create something extraordinary together. Our team is ready to turn your vision into reality.</p>
-            <div class="hero-cta-group">
-                <a href="mailto:hello@r3dpill.ai" class="btn-primary">
-                    Start Your Project
-                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                        <path d="M7 13L13 7M13 7H8M13 7V12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </a>
-                <a href="#story" class="btn-secondary">Learn More</a>
-            </div>
-        </div>
-    </section>
+<section id="story">
+  <div class="container">
+    <p class="section-label reveal">// Our Story</p>
+    <h2 class="section-title reveal">Why We <em>Exist</em></h2>
+    <div class="story-wrap">
+      <div class="story-item reveal-l"><div class="story-num">01</div><div><h3 class="story-h">The Problem with AI Hype</h3><p class="story-p">Most businesses hear "AI" and either panic or get oversold on tools that don't fit their actual workflows. We exist to be the honest bridge — no hype, no fluff, just what actually moves the needle.</p></div></div>
+      <div class="story-item reveal-l"><div class="story-num">02</div><div><h3 class="story-h">Real Automation, Real Results</h3><p class="story-p">We've built systems that save clients hours every single day. When you automate the right things, your team stops doing repetitive work and starts doing meaningful work. That's the real ROI of AI.</p></div></div>
+      <div class="story-item reveal-l"><div class="story-num">03</div><div><h3 class="story-h">The R3D × Flick Partnership</h3><p class="story-p">Red Pill AI brings the technical depth. Flick.Systems brings the creative and production firepower. Together: complete solutions from backend automation to front-facing brand presence.</p></div></div>
+    </div>
+  </div>
+</section>
 
-    <footer>
-        <div class="footer-content">
-            <div class="footer-logo">
-                <span class="logo-r3d">r3dpill ai</span>
-                <span class="logo-separator"> × </span>
-                <span>flick.systems</span>
-            </div>
-            <div class="footer-links">
-                <a href="#story">Our Work</a>
-                <a href="#tech">Technology</a>
-                <a href="#contact">Contact</a>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>© 2025 r3dpill ai × flick.systems. Building intelligent systems that matter.</p>
-        </div>
-    </footer>
+<div class="divider"></div>
 
-    <script>
-        // Header scroll effect
-        const header = document.getElementById('header');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) {
-                header.classList.add('scrolled');
-            } else {
-                header.classList.remove('scrolled');
-            }
-        });
+<section id="contact">
+  <div class="container">
+    <p class="section-label reveal">// Let's Build</p>
+    <h2 class="section-title reveal">Ready to <em>Take the Pill?</em></h2>
+    <div class="contact-wrap">
+      <p class="contact-body reveal">Whether you're a business ready to automate your operations or a brand needing production-grade creative — we're ready to move fast and build something that actually matters.</p>
+      <div class="contact-btns reveal">
+        <a href="mailto:Jasonflick333@gmail.com" class="btn btn-red"><span>Start a Project</span></a>
+        <a href="mailto:Jasonflick333@gmail.com" class="btn btn-cyan"><span>Get in Touch</span></a>
+      </div>
+    </div>
+  </div>
+</section>
 
-        // Story scroll animations
-        const observerOptions = {
-            threshold: 0.3,
-            rootMargin: '0px 0px -100px 0px'
-        };
+<footer>
+  <div class="foot-logo"><span class="r">R3D</span>PILL × FLICK.SYSTEMS</div>
+  <div class="foot-copy">© 2025 · ALL SYSTEMS OPERATIONAL</div>
+</footer>
 
-        const storyObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, observerOptions);
+<script>
+/* CURSOR */
+const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');
+let mx=-100,my=-100,rx=-100,ry=-100;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+(function ac(){rx+=(mx-rx)*0.14;ry+=(my-ry)*0.14;cur.style.left=mx+'px';cur.style.top=my+'px';ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(ac);})();
+document.querySelectorAll('a,button,.svc-card,.team-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{ring.style.width='48px';ring.style.height='48px';ring.style.opacity='0.8';ring.style.borderColor='var(--red)';cur.style.transform='translate(-50%,-50%) scale(1.5)';});
+  el.addEventListener('mouseleave',()=>{ring.style.width='28px';ring.style.height='28px';ring.style.opacity='0.45';ring.style.borderColor='var(--cyan)';cur.style.transform='translate(-50%,-50%) scale(1)';});
+});
 
-        document.querySelectorAll('.story-section').forEach(section => {
-            storyObserver.observe(section);
-        });
+/* PARTICLES */
+const pw=document.getElementById('particles');
+for(let i=0;i<30;i++){
+  const p=document.createElement('div');p.className='particle';
+  const sz=Math.random()>0.65?3:2;
+  p.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}vw;background:${Math.random()>0.5?'var(--cyan)':'var(--red)'};animation-duration:${9+Math.random()*16}s;animation-delay:${Math.random()*16}s;box-shadow:0 0 6px currentColor;`;
+  pw.appendChild(p);
+}
 
-        // Smooth scroll
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-    </script>
+/* SCROLL REVEAL */
+const ro=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');ro.unobserve(e.target);}}),{threshold:0.12});
+document.querySelectorAll('.reveal,.reveal-l').forEach(el=>ro.observe(el));
+
+/* GLITCH LAYER */
+const gl=document.getElementById('glitch-layer');
+function spawnStrip(){
+  const s=document.createElement('div');
+  s.style.cssText=`position:absolute;top:${Math.random()*96}%;left:${Math.random()*15}%;right:${Math.random()*15}%;height:${Math.random()*4+1}px;background:${Math.random()>0.5?'var(--cyan)':'var(--red)'};opacity:${0.2+Math.random()*0.6};pointer-events:none;`;
+  gl.appendChild(s);setTimeout(()=>s.remove(),60+Math.random()*120);
+  setTimeout(spawnStrip,800+Math.random()*4000);
+}spawnStrip();
+
+function bigGlitch(){
+  const count=3+Math.floor(Math.random()*6);
+  for(let i=0;i<count;i++){
+    const s=document.createElement('div');
+    s.style.cssText=`position:absolute;top:${Math.random()*94}%;left:${Math.random()*10}%;right:${Math.random()*10}%;height:${Math.random()*5+1}px;background:${Math.random()>.5?'var(--cyan)':'var(--red)'};opacity:${0.25+Math.random()*0.65};pointer-events:none;`;
+    gl.appendChild(s);setTimeout(()=>s.remove(),80+Math.random()*90);
+  }
+  const tint=document.createElement('div');
+  tint.style.cssText=`position:absolute;inset:0;background:${Math.random()>.5?'rgba(255,0,60,0.03)':'rgba(0,245,255,0.025)'};pointer-events:none;`;
+  gl.appendChild(tint);setTimeout(()=>tint.remove(),100);
+  playGlitchSound();
+  setTimeout(bigGlitch,4000+Math.random()*12000);
+}setTimeout(bigGlitch,3000);
+
+/* HERO TWITCH */
+const r3dEl=document.querySelector('.r3d'),flickEl=document.querySelector('.flick');
+function twitch(){
+  const el=Math.random()>0.5?r3dEl:flickEl,dur=60+Math.random()*100;
+  el.style.transition='none';
+  el.style.transform=`translate(${(Math.random()-.5)*12}px,${(Math.random()-.5)*5}px) skewX(${(Math.random()-.5)*5}deg)`;
+  el.style.filter=`hue-rotate(${Math.random()*90-45}deg) brightness(${1.1+Math.random()*0.4})`;
+  setTimeout(()=>{el.style.transform='';el.style.filter='';},dur);
+  setTimeout(twitch,1500+Math.random()*5000);
+}twitch();
+
+/* AUDIO ENGINE */
+let actx=null,soundOn=false,ambNodes=[],schedTimer=null;
+function ctx(){if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();return actx;}
+function tone(freq,type,vol,dur,delay=0){
+  if(!soundOn)return;try{
+  const c=ctx(),o=c.createOscillator(),g=c.createGain();
+  o.connect(g);g.connect(c.destination);o.type=type;o.frequency.value=freq;
+  const t=c.currentTime+delay;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+0.008);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.start(t);o.stop(t+dur+0.05);}catch(e){}
+}
+function nz(dur,vol=0.04,freq=600,q=0.5){
+  if(!soundOn)return;try{
+  const c=ctx(),buf=c.createBuffer(1,c.sampleRate*dur,c.sampleRate),d=buf.getChannelData(0);
+  for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  const src=c.createBufferSource(),filt=c.createBiquadFilter(),g=c.createGain();
+  filt.type='bandpass';filt.frequency.value=freq+Math.random()*200;filt.Q.value=q;
+  g.gain.setValueAtTime(vol,c.currentTime);g.gain.exponentialRampToValueAtTime(0.0001,c.currentTime+dur);
+  src.buffer=buf;src.connect(filt);filt.connect(g);g.connect(c.destination);src.start();src.stop(c.currentTime+dur);}catch(e){}
+}
+function playHover(){tone(440+Math.random()*200,'sine',0.025,0.08);nz(0.03,0.01);}
+function playClick(){tone(880,'square',0.06,0.05);tone(440,'sawtooth',0.04,0.1,0.03);nz(0.07,0.025);}
+function playGlitchSound(){if(!soundOn)return;[55,82,110,73,98].forEach((f,i)=>tone(f,'sawtooth',0.02,0.06,i*0.01));nz(0.09,0.018,300);}
+
+function startAmbient(){
+  if(!soundOn||!actx)return;try{
+  const c=actx;
+  const sub=c.createOscillator(),sg=c.createGain();sub.type='sine';sub.frequency.value=41;sg.gain.value=0.09;sub.connect(sg);sg.connect(c.destination);sub.start();
+  const mid=c.createOscillator(),mg=c.createGain();mid.type='triangle';mid.frequency.value=82.41;mg.gain.value=0.04;mid.connect(mg);mg.connect(c.destination);mid.start();
+  const hi=c.createOscillator(),hg=c.createGain();hi.type='sine';hi.frequency.value=123.9;hg.gain.value=0.022;hi.connect(hg);hg.connect(c.destination);hi.start();
+  const lfo=c.createOscillator(),lg=c.createGain();lfo.frequency.value=0.08;lg.gain.value=2;lfo.connect(lg);lg.connect(sub.frequency);lfo.start();
+  const lfo2=c.createOscillator(),lg2=c.createGain();lfo2.frequency.value=0.13;lg2.gain.value=1.5;lfo2.connect(lg2);lg2.connect(mid.frequency);lfo2.start();
+  ambNodes=[sub,mid,hi,lfo,lfo2];
+  function tick(){if(!soundOn)return;nz(0.05,0.006,180+Math.random()*80,1.2);tone(41+Math.random()*30,'sine',0.012,0.04);schedTimer=setTimeout(tick,2000+Math.random()*7000);}tick();
+  }catch(e){}
+}
+function stopAmbient(){ambNodes.forEach(n=>{try{n.stop();}catch(e){}});ambNodes=[];if(schedTimer)clearTimeout(schedTimer);}
+
+function toggleSound(){
+  soundOn=!soundOn;const btn=document.getElementById('soundBtn');
+  if(soundOn){ctx();if(actx.state==='suspended')actx.resume();btn.textContent='[ SOUND: ON ]';btn.classList.add('on');startAmbient();setTimeout(()=>playClick(),150);}
+  else{btn.textContent='[ SOUND: OFF ]';btn.classList.remove('on');stopAmbient();}
+}
+document.querySelectorAll('a,button,.svc-card').forEach(el=>{
+  el.addEventListener('mouseenter',playHover);
+  el.addEventListener('click',playClick);
+});
+</script>
 </body>
 </html>
